@@ -1019,7 +1019,7 @@ window.OUTILS = [
   "id": "web-fusee",
   "nom": "Web Fusée Launcher",
   "depot": null,
-  "site": "https://fusee.eiphax.tech/",
+  "site": "https://fusee.nintendohomebrew.com/",
   "consoles": [
    "switch"
   ],
