@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sauvegardes, briques et bannissement : hacker sans risque · Console Libre</title>
+<meta name="description" content="Sauvegarder la NAND de chaque console, éviter les briques et le bannissement, et réparer en cas de problème.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body style="--couleur: var(--ok)">
+<main>
+  <div class="heros"><div class="conteneur">
+    <span class="surtitre">Sécurité</span>
+    <h1>Hacker sans casser sa console</h1>
+    <p class="chapo">Une console bien sauvegardée se répare presque toujours. Voici ce qu'il faut garder, comment éviter les deux vrais risques (la brique et le bannissement), et quoi faire si ça tourne mal.</p>
+  </div></div>
+
+  <section id="nand"><div class="conteneur">
+    <h2>La sauvegarde NAND, console par console</h2>
+    <p class="intro">La NAND est la mémoire interne de la console. Sa copie est <strong>unique</strong> : elle ne remplace pas celle d'une autre console, et ne doit jamais être partagée. Garde-la à deux endroits (PC et cloud ou disque externe).</p>
+    <div class="tableau-defile"><table>
+      <thead><tr><th>Console</th><th>Outil</th><th>Fichiers à garder</th><th>Taille</th></tr></thead>
+      <tbody>
+        <tr><td>Switch</td><td>Hekate › Tools › Backup eMMC</td><td>BOOT0, BOOT1, rawnand.bin (en morceaux), puis les clés avec un outil de dump</td><td>≈ 30 Go</td></tr>
+        <tr><td>3DS / 2DS</td><td>GodMode9 (script de finalisation)</td><td><code>gm9/out/</code> : NAND, essentials.exefs</td><td>1 à 2 Go</td></tr>
+        <tr><td>DSi</td><td>dumpTool</td><td>nand.bin, et les infos de la console</td><td>≈ 250 Mo</td></tr>
+        <tr><td>Wii U</td><td>Outil de sauvegarde du guide (Aroma)</td><td>otp.bin, seeprom.bin, NAND SLC, SLCCMPT et MLC</td><td>de 1 à 32 Go</td></tr>
+        <tr><td>Wii</td><td>BootMii</td><td>nand.bin, keys.bin</td><td>512 Mo</td></tr>
+      </tbody>
+    </table></div>
+  </div></section>
+
+  <section><div class="conteneur">
+    <h2>Éviter la brique</h2>
+    <div class="grille">
+      <div class="carte"><h3>Batterie et courant</h3><p>Ne lance jamais une installation système avec moins de 50 % de batterie, et ne coupe jamais une écriture en cours.</p></div>
+      <div class="carte"><h3>Les bons fichiers</h3><p>Ne télécharge que depuis les sources officielles (les liens de ce site). Un « pack tout-en-un » trouvé ailleurs peut contenir des fichiers piégés.</p></div>
+      <div class="carte"><h3>La bonne version</h3><p>Vérifie que l'outil gère ta version du système, surtout après une mise à jour Nintendo : attends que le CFW soit mis à jour.</p></div>
+      <div class="carte"><h3>Les filets de sécurité</h3><p>emuMMC sur Switch, boot9strap et GodMode9 sur 3DS, Unlaunch sur DSi, Priiloader et BootMii sur Wii : installe-les tôt.</p></div>
+    </div>
+  </div></section>
+
+  <section><div class="conteneur">
+    <h2>Éviter le bannissement</h2>
+    <p class="intro">Seule la Switch est vraiment concernée, puisque Nintendo bannit les consoles de son service en ligne. Les serveurs officiels de la 3DS et de la Wii U sont fermés pour le jeu en ligne. Pretendo les remplace, avec ses propres règles.</p>
+    <ul class="liste-coches">
+      <li>Garde le système d'origine propre pour le jeu en ligne, et Atmosphère dans l'emuMMC, coupé d'internet ou avec les serveurs Nintendo bloqués.</li>
+      <li>N'installe aucun jeu qui ne vient pas de ton compte ou de tes cartouches.</li>
+      <li>Pas de triches en ligne, pas de sauvegardes modifiées dans des jeux en ligne.</li>
+    </ul>
+  </div></section>
+
+  <section><div class="conteneur">
+    <h2>Si ça tourne mal</h2>
+    <details><summary>Switch : écran noir ou plantage au démarrage d'Atmosphère</summary>
+      <p>Repasse en RCM et lance Hekate. Démarre d'abord le système d'origine (<em>Launch › Stock</em>) pour vérifier que la console va bien. Mets ensuite Atmosphère et Hekate à jour sur la SD. Si tu as ajouté des modules (dossier <code>atmosphere/contents</code>), retire-les un par un.</p></details>
+    <details><summary>3DS : la console démarre sur un écran noir</summary>
+      <p>Maintiens <kbd>Start</kbd> au démarrage : si GodMode9 s'ouvre, boot9strap fonctionne et tout se répare (il suffit souvent de remettre <code>boot.firm</code> à jour). Le canal d'aide de Nintendo Homebrew sur Discord est très réactif.</p></details>
+    <details><summary>DSi : Unlaunch ne s'affiche plus</summary>
+      <p>Tant que tu as la sauvegarde de dumpTool, la console peut être restaurée. Le matériel nécessaire (soudure ou adaptateur) est décrit sur dsi.cfw.guide.</p></details>
+    <details><summary>Wii U : plus d'image après une modification système</summary>
+      <p>UDPIH (avec un Raspberry Pi Pico) donne accès au menu de récupération, même sans système fonctionnel. Il faut ta sauvegarde NAND et tes fichiers <code>otp.bin</code>.</p></details>
+    <details><summary>Wii : message d'erreur au démarrage</summary>
+      <p>Maintiens <kbd>Reset</kbd> à l'allumage pour ouvrir Priiloader, ou démarre BootMii pour restaurer <code>nand.bin</code>.</p></details>
+  </div></section>
+</main>
+<script src="data/outils.js"></script>
+<script src="js/commun.js"></script>
+</body>
+</html>

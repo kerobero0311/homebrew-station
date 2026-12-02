@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Console Libre : hacker sa Switch, sa 3DS, sa DS et sa Wii (guide en français)</title>
+<meta name="description" content="Guide en français pour installer des homebrews sur Switch, 3DS, DSi, DS, Wii et Wii U, avec tous les outils à jour, téléchargeables depuis leurs sources officielles.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main>
+  <div class="heros"><div class="conteneur">
+    <span class="surtitre">Guide en français, outils à jour</span>
+    <h1>Débloque ta console Nintendo,<br>proprement et sans risque inutile.</h1>
+    <p class="chapo">Switch, 3DS, DSi, DS, Wii et Wii U : trouve la bonne méthode pour ton modèle, sauvegarde ta console,
+      installe le firmware personnalisé, puis les meilleurs homebrews. Les <strong id="nb-outils">50</strong> outils sont
+      téléchargés directement depuis les pages de leurs auteurs. Dernière vérification des versions : <span data-maj>—</span>.</p>
+    <div class="boutons">
+      <a class="bouton" href="#consoles">Choisir ma console</a>
+      <a class="bouton secondaire" href="outils.html">Voir tous les outils</a>
+    </div>
+  </div></div>
+
+  <section id="consoles"><div class="conteneur">
+    <h2>Quelle console veux-tu débloquer ?</h2>
+    <p class="intro">Chaque page explique comment savoir si ta console est compatible, ce qu'il faut préparer, les étapes dans l'ordre, et les outils à installer ensuite.</p>
+    <div class="grille">
+      <a class="carte console-carte" style="--couleur: var(--switch)" href="switch.html">
+        <h3>Nintendo Switch</h3>
+        <p>Switch d'origine (2017), Switch « V2 », Lite et OLED.</p>
+        <p class="methode"><strong>Méthode :</strong> mode RCM sur les modèles non patchés, puce (modchip) sur les autres. Résultat : Hekate et Atmosphère.</p>
+        <p><span class="etiquette ok">Atmosphère <span data-version="atmosphere"></span></span></p>
+      </a>
+      <a class="carte console-carte" style="--couleur: var(--c3ds)" href="3ds.html">
+        <h3>Nintendo 3DS / 2DS</h3>
+        <p>3DS, 3DS XL, 2DS, New 3DS, New 3DS XL et New 2DS XL.</p>
+        <p class="methode"><strong>Méthode :</strong> MSET9 (une carte SD et un PC suffisent). Résultat : boot9strap et Luma3DS.</p>
+        <p><span class="etiquette ok">Luma3DS <span data-version="luma3ds"></span></span></p>
+      </a>
+      <a class="carte console-carte" style="--couleur: var(--dsi)" href="dsi-ds.html#dsi">
+        <h3>Nintendo DSi / DSi XL</h3>
+        <p>Toutes les DSi, quelle que soit leur version.</p>
+        <p class="methode"><strong>Méthode :</strong> Memory Pit (appli Appareil photo), puis Unlaunch. Résultat : TWiLight Menu++.</p>
+        <p><span class="etiquette ok">TWiLight Menu++ <span data-version="twilightmenu"></span></span></p>
+      </a>
+      <a class="carte console-carte" style="--couleur: var(--ds)" href="dsi-ds.html#ds">
+        <h3>Nintendo DS / DS Lite</h3>
+        <p>DS « Phat » et DS Lite.</p>
+        <p class="methode"><strong>Méthode :</strong> une cartouche « linker » (flashcart) avec TWiLight Menu++ et nds-bootstrap.</p>
+        <p><span class="etiquette">Sans modification de la console</span></p>
+      </a>
+      <a class="carte console-carte" style="--couleur: var(--wiiu)" href="wii-wiiu.html#wiiu">
+        <h3>Nintendo Wii U</h3>
+        <p>Wii U Basic et Premium, version 5.5.x.</p>
+        <p class="methode"><strong>Méthode :</strong> exploit du navigateur internet. Résultat : Aroma, permanent et complet.</p>
+        <p><span class="etiquette ok">Aroma</span></p>
+      </a>
+      <a class="carte console-carte" style="--couleur: var(--wii)" href="wii-wiiu.html#wii">
+        <h3>Nintendo Wii</h3>
+        <p>Wii, Wii Family Edition et Wii mini, ainsi que le mode Wii de la Wii U.</p>
+        <p class="methode"><strong>Méthode :</strong> LetterBomb (Wii en 4.3). Résultat : la Chaîne Homebrew, BootMii et Priiloader.</p>
+        <p><span class="etiquette ok">HackMii</span></p>
+      </a>
+    </div>
+  </div></section>
+
+  <section><div class="conteneur">
+    <h2>Les trois règles d'or</h2>
+    <div class="grille">
+      <div class="carte"><h3>1. Sauvegarde d'abord</h3><p>Avant tout, copie la mémoire interne (la « NAND ») sur ton PC. C'est ce qui permet de tout réparer si quelque chose tourne mal. <a href="securite.html#nand">Comment faire</a></p></div>
+      <div class="carte"><h3>2. Une étape à la fois</h3><p>Suis les étapes dans l'ordre, sans en sauter, et lis chaque message à l'écran. La plupart des briques viennent d'une étape faite trop vite.</p></div>
+      <div class="carte"><h3>3. Pas de piratage</h3><p>Le hack sert aux homebrews, aux sauvegardes, aux thèmes et aux copies de tes propres jeux. Pirater est illégal, et c'est la première cause de bannissement en ligne.</p></div>
+    </div>
+  </div></section>
+
+  <section><div class="conteneur">
+    <h2>Les outils essentiels du moment</h2>
+    <p class="intro">Les versions sont vérifiées automatiquement sur GitHub. Le bouton télécharge le fichier publié par l'auteur.</p>
+    <div class="grille" data-outils data-ids="atmosphere,hekate,luma3ds,mset9,godmode9,twilightmenu,jksv,universal-updater"></div>
+    <p style="margin-top:1.2rem"><a class="bouton secondaire" href="outils.html">Voir les <span id="nb-outils-2">50</span> outils</a></p>
+  </div></section>
+</main>
+<script src="data/outils.js"></script>
+<script src="js/commun.js"></script>
+<script>
+  if (window.OUTILS) for (const id of ["nb-outils", "nb-outils-2"]) document.getElementById(id).textContent = window.OUTILS.length;
+</script>
+</body>
+</html>

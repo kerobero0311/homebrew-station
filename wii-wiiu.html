@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hacker sa Wii U (Aroma) et sa Wii (LetterBomb, HackMii, Priiloader) · Console Libre</title>
+<meta name="description" content="Wii U : Aroma par le navigateur internet. Wii : LetterBomb, HackMii, BootMii et Priiloader. Étapes, sauvegardes et outils.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body style="--couleur: var(--wiiu)">
+<main>
+  <div class="heros"><div class="conteneur">
+    <span class="surtitre">Nintendo Wii U · Wii · Wii mini</span>
+    <h1>Wii U et Wii : Aroma, HackMii et Priiloader</h1>
+    <p class="chapo">Ces deux consoles se débloquent sans rien acheter, la Wii U avec son navigateur internet et la Wii avec une carte SD.
+      La Wii U contient aussi une Wii complète (le « mode Wii »), qui se débloque de la même façon.</p>
+    <div class="sommaire"><a href="#wiiu">Wii U</a><a href="#wii">Wii</a><a href="#outils">Outils</a></div>
+  </div></div>
+
+  <section id="wiiu"><div class="conteneur">
+    <h2>Nintendo Wii U : Aroma</h2>
+    <p class="intro">Il faut une Wii U en <strong>5.5.x</strong> (la dernière version), une carte SD en FAT32 et un accès internet.
+      Guide de référence : <a href="https://wiiu.hacks.guide/" target="_blank" rel="noopener">wiiu.hacks.guide</a>.</p>
+    <ol class="etapes">
+      <li><h3>Composer le paquet Aroma</h3>
+        <p>Sur <a href="https://aroma.foryour.cafe/" target="_blank" rel="noopener">aroma.foryour.cafe</a>, coche les éléments de base (et, si tu veux, l'App Store homebrew) puis télécharge le zip. Décompresse-le à la racine de la carte SD.</p></li>
+      <li><h3>Lancer l'exploit du navigateur</h3>
+        <p>Dans le navigateur internet de la Wii U, ouvre la page d'exploit indiquée par le guide (sur le GamePad). Maintiens <kbd>B</kbd> pendant le chargement : le menu de l'environnement s'affiche.</p></li>
+      <li><h3>Rendre le hack permanent</h3>
+        <p>Choisis <em>Install PayloadLoader</em> et remplace l'appli <strong>Health and Safety Information</strong> (Informations sur la santé et la sécurité). Désormais, ouvrir cette appli lance Aroma, et il démarre tout seul à l'allumage si tu l'as configuré ainsi.</p></li>
+      <li><h3>Sauvegarder la NAND</h3>
+        <p>Avec l'outil de sauvegarde du guide, copie la mémoire interne et les clés <code>otp.bin</code> et <code>seeprom.bin</code> sur la carte SD, puis sur le PC.</p></li>
+      <li><h3>Installer les homebrews</h3>
+        <p>Le Homebrew App Store, les plugins Aroma, les sauvegardes (SaveMii), et Pretendo Network pour rejouer en ligne.</p></li>
+    </ol>
+    <div class="encadre danger"><strong>Ne supprime jamais l'appli système que tu viens de remplacer</strong>
+      <p>Ne modifie pas non plus les titres système de la Wii U sans une sauvegarde NAND. Si la console ne démarre plus, UDPIH et bluubomb permettent de la réparer, mais il faut du matériel.</p></div>
+  </div></section>
+
+  <section id="wii" style="--couleur: var(--wii)"><div class="conteneur">
+    <h2>Nintendo Wii : HackMii et Priiloader</h2>
+    <p class="intro">Il faut une Wii en <strong>4.3</strong> (<em>Paramètres Wii</em>, en haut à droite) et une carte SD de 2 Go ou une SDHC formatée en FAT32.
+      Guide de référence : <a href="https://wii.hacks.guide/" target="_blank" rel="noopener">wii.hacks.guide</a>.</p>
+    <ol class="etapes">
+      <li><h3>LetterBomb</h3>
+        <p>Sur <a href="https://please.hackmii.com/" target="_blank" rel="noopener">please.hackmii.com</a>, choisis la région de ta console et saisis son adresse MAC (<em>Paramètres Wii › Internet › Informations sur la console</em>).
+          Copie le dossier <code>private</code> obtenu sur la SD, avec <code>boot.elf</code> (HackMii) à la racine. Ouvre ensuite le tableau de messages Wii : une lettre rouge apparaît.</p></li>
+      <li><h3>Installer la Chaîne Homebrew et BootMii</h3>
+        <p>Ouvre la lettre. HackMii Installer propose d'installer la Chaîne Homebrew et BootMii (« as IOS » sur les Wii récentes).</p></li>
+      <li><h3>Sauvegarder la NAND avec BootMii</h3>
+        <p>Depuis BootMii, lance la sauvegarde (icône des engrenages). Elle crée <code>nand.bin</code> et <code>keys.bin</code> : copie-les sur le PC.</p></li>
+      <li><h3>Installer Priiloader</h3>
+        <p>Priiloader ajoute un menu de secours qui s'ouvre avant le menu Wii (maintiens <kbd>Reset</kbd> au démarrage). C'est la meilleure protection contre les briques.</p></li>
+    </ol>
+    <div class="encadre"><strong>Wii mini et mode Wii de la Wii U</strong>
+      <p>La Wii mini n'a ni carte SD ni internet : elle se débloque par l'USB avec une autre méthode (str2hax ou équivalent). Le mode Wii de la Wii U (« vWii ») suit une méthode dédiée, décrite dans le guide.</p></div>
+  </div></section>
+
+  <section id="outils"><div class="conteneur">
+    <h2>Outils Wii U et Wii</h2>
+    <div class="grille" data-outils data-ids="aroma,hb-appstore,pretendo,udpih,bluubomb,letterbomb,hackmii,priiloader,cemu,dolphin,retroarch"></div>
+  </div></section>
+</main>
+<script src="data/outils.js"></script>
+<script src="js/commun.js"></script>
+</body>
+</html>

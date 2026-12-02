@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tous les outils de hack Switch, 3DS, DS, Wii U et Wii, à jour · Console Libre</title>
+<meta name="description" content="Catalogue des outils homebrew et CFW (Atmosphère, Hekate, Luma3DS, GodMode9, TWiLight Menu++, Aroma…) avec la dernière version et le téléchargement officiel.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main>
+  <div class="heros"><div class="conteneur">
+    <span class="surtitre">Catalogue</span>
+    <h1>Tous les outils, à jour</h1>
+    <p class="chapo">Chaque bouton « Télécharger » pointe vers le fichier publié par l'auteur sur GitHub. Rien n'est hébergé ni modifié ici.
+      Les versions sont vérifiées automatiquement (dernière vérification : <span data-maj>—</span>).</p>
+  </div></div>
+
+  <section><div class="conteneur">
+    <div class="filtres">
+      <input id="recherche" type="search" placeholder="Rechercher un outil (ex. sauvegarde, thème, manette)…" aria-label="Rechercher un outil">
+      <select id="categorie" aria-label="Catégorie"><option value="">Toutes les catégories</option></select>
+    </div>
+    <div class="puces" id="puces" role="group" aria-label="Filtrer par console"></div>
+    <p class="compteur" id="compteur"></p>
+    <div class="grille" id="liste"></div>
+    <div class="encadre" style="margin-top:2rem"><strong>Ce qui n'est volontairement pas listé</strong>
+      <p>Les boutiques de jeux, les installateurs de jeux piratés, les « sigpatches », les clés, les BIOS et les ROM. Ce site ne couvre que les usages légaux : homebrews, sauvegardes et copies de ses propres jeux.</p></div>
+  </div></section>
+</main>
+<script src="data/outils.js"></script>
+<script src="js/commun.js"></script>
+<script>
+(function () {
+  const outils = window.OUTILS || [];
+  const ordre = ["Base du hack", "Lancement / exploit", "Menus & boutiques homebrew", "Sauvegardes & données", "Fichiers & transfert",
+                 "Système & performances", "Personnalisation", "Manettes & réseau", "Émulateurs (PC)"];
+  const cats = [...new Set(outils.map(o => o.categorie))].sort((a, b) => ordre.indexOf(a) - ordre.indexOf(b));
+  const select = document.getElementById("categorie");
+  for (const c of cats) select.insertAdjacentHTML("beforeend", `<option>${echapper(c)}</option>`);
+
+  const consoles = ["tout", "essentiels", "switch", "3ds", "dsi", "ds", "wiiu", "wii", "pc"];
+  const noms = { tout: "Toutes", essentiels: "Essentiels", ...NOMS_CONSOLES };
+  const puces = document.getElementById("puces");
+  const params = new URLSearchParams(location.search);
+  let choix = consoles.includes(params.get("console")) ? params.get("console") : "tout";
+  puces.innerHTML = consoles.map(c => `<button class="puce" data-c="${c}" aria-pressed="${c === choix}">${noms[c]}</button>`).join("");
+  puces.addEventListener("click", e => {
+    const b = e.target.closest(".puce"); if (!b) return;
+    choix = b.dataset.c;
+    puces.querySelectorAll(".puce").forEach(p => p.setAttribute("aria-pressed", p === b));
+    afficher();
+  });
+  const recherche = document.getElementById("recherche");
+  recherche.addEventListener("input", afficher);
+  select.addEventListener("change", afficher);
+
+  const sansAccent = t => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+  function afficher() {
+    const q = sansAccent(recherche.value.trim());
+    let liste = outils.filter(o =>
+      (choix === "tout" || (choix === "essentiels" ? o.essentiel : o.consoles.includes(choix))) &&
+      (!select.value || o.categorie === select.value) &&
+      (!q || sansAccent(`${o.nom} ${o.description} ${o.categorie}`).includes(q)));
+    const html = [];
+    for (const c of cats) {
+      const groupe = liste.filter(o => o.categorie === c);
+      if (!groupe.length) continue;
+      html.push(`<h2 style="grid-column:1/-1;margin:1.2rem 0 0;font-size:1.25rem">${echapper(c)}</h2>`);
+      html.push(...groupe.sort((a, b) => (b.essentiel ? 1 : 0) - (a.essentiel ? 1 : 0)).map(carteOutil));
+    }
+    document.getElementById("liste").innerHTML = html.join("") || '<p class="intro">Aucun outil ne correspond.</p>';
+    document.getElementById("compteur").textContent = `${liste.length} outil${liste.length > 1 ? "s" : ""} sur ${outils.length}`;
+  }
+  afficher();
+  if (location.hash) setTimeout(() => document.querySelector(location.hash)?.scrollIntoView(), 50);
+})();
+</script>
+</body>
+</html>

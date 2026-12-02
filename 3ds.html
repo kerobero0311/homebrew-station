@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hacker sa 3DS ou 2DS : MSET9, boot9strap, Luma3DS (guide en français) · Console Libre</title>
+<meta name="description" content="Hacker toute 3DS ou 2DS de la version 11.8 à la 11.17 avec MSET9, installer boot9strap et Luma3DS, sauvegarder la NAND et installer les homebrews essentiels.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body style="--couleur: var(--c3ds)">
+<main>
+  <div class="heros"><div class="conteneur">
+    <span class="surtitre">Nintendo 3DS · 2DS · New 3DS · New 2DS XL</span>
+    <h1>Hacker sa 3DS avec MSET9 et Luma3DS</h1>
+    <p class="chapo">C'est la console la plus simple à débloquer : une carte SD, un PC et environ une heure suffisent, sans rien acheter.
+      Le résultat est <strong>boot9strap</strong>, installé une fois pour toutes, avec <strong>Luma3DS</strong> (<span data-version="luma3ds">—</span>) : un hack permanent, réparable et invisible au quotidien.</p>
+    <div class="sommaire">
+      <a href="#compatible">1. Compatibilité</a><a href="#preparer">2. Préparer</a><a href="#etapes">3. Les étapes</a>
+      <a href="#apres">4. Après le hack</a><a href="#outils">Outils 3DS</a>
+    </div>
+  </div></div>
+
+  <section id="compatible"><div class="conteneur">
+    <h2>1. Ma 3DS est-elle compatible ?</h2>
+    <p class="intro">Regarde la version du système dans <em>Paramètres de la console</em>, en haut à droite de l'écran du bas (par exemple <code>11.17.0-50E</code>).</p>
+    <div class="tableau-defile"><table>
+      <thead><tr><th>Version du système</th><th>Méthode</th><th>Matériel</th></tr></thead>
+      <tbody>
+        <tr><td><strong>11.8.0 à 11.17.0</strong> (le cas le plus courant)</td><td><span class="etiquette ok">MSET9</span></td><td>Carte SD et PC (Windows, macOS ou Linux)</td></tr>
+        <tr><td>New 3DS ou New 2DS XL en 11.16 / 11.17</td><td>MSET9, ou super-skaterhax (exploit du navigateur)</td><td>Carte SD et accès internet</td></tr>
+        <tr><td>Version plus ancienne que 11.8</td><td>Méthodes dédiées (seedminer, et autres)</td><td>Voir le guide de référence</td></tr>
+        <tr><td>Toutes versions, console qui ne démarre plus</td><td>ntrboot</td><td>Une cartouche flashcart compatible ntrboot</td></tr>
+      </tbody>
+    </table></div>
+    <div class="encadre"><strong>Ne fais pas la mise à jour pour rien</strong>
+      <p>MSET9 fonctionne sur les dernières versions, mais une future mise à jour pourrait corriger la faille. Si ta console n'est pas encore hackée, évite de la mettre à jour avant.</p></div>
+  </div></section>
+
+  <section id="preparer"><div class="conteneur">
+    <h2>2. Ce qu'il faut préparer</h2>
+    <div class="deux-colonnes">
+      <div class="carte"><h3>Matériel</h3><ul class="liste-coches">
+        <li>La carte SD (ou microSD) de la console, d'au moins 4 Go, formatée en <strong>FAT32</strong>. Commence par copier son contenu sur le PC.</li>
+        <li>Un lecteur de carte SD sur le PC.</li>
+        <li>La batterie chargée.</li>
+      </ul></div>
+      <div class="carte"><h3>Fichiers</h3><ul class="liste-coches">
+        <li><a href="outils.html#outil-mset9">MSET9</a> (<span data-version="mset9"></span>) : l'exploit et son script.</li>
+        <li><a href="outils.html#outil-boot9strap">boot9strap</a> et <a href="outils.html#outil-luma3ds">Luma3DS</a> (<span data-version="luma3ds"></span>).</li>
+        <li><a href="outils.html#outil-godmode9">GodMode9</a> pour la sauvegarde et la finalisation.</li>
+      </ul></div>
+    </div>
+  </div></section>
+
+  <section id="etapes"><div class="conteneur">
+    <h2>3. Les étapes</h2>
+    <p class="intro">Voici le déroulé dans l'ordre. Le guide de référence, avec une capture d'écran à chaque étape, existe <strong>en français</strong> :
+      <a href="https://3ds.hacks.guide/fr_FR/" target="_blank" rel="noopener">3ds.hacks.guide</a>. Garde-le ouvert à côté.</p>
+    <ol class="etapes">
+      <li><h3>Créer l'identifiant MSET9</h3>
+        <p>Copie MSET9 sur la carte SD et lance son script sur le PC. Il prépare un dossier spécial dans <code>Nintendo 3DS/</code>, à partir de l'identifiant de ta console.</p></li>
+      <li><h3>Déclencher l'exploit</h3>
+        <p>Remets la carte dans la console et ouvre <em>Paramètres › Gestion des données › Nintendo 3DS › Données additionnelles</em>. Le script t'indique quand relancer et quoi sélectionner. La console redémarre alors sur le lanceur de l'exploit.</p></li>
+      <li><h3>Installer boot9strap</h3>
+        <p>L'exploit lance SafeB9SInstaller : appuie sur la combinaison indiquée à l'écran. boot9strap s'installe en quelques secondes, puis Luma3DS démarre pour la première fois. Valide sa configuration avec <kbd>Start</kbd>.</p></li>
+      <li><h3>Nettoyer MSET9</h3>
+        <p>Relance le script sur le PC et choisis l'option « Remove MSET9 ». C'est obligatoire : sinon, les données additionnelles des jeux ne fonctionnent plus correctement.</p></li>
+      <li><h3>Finaliser avec GodMode9</h3>
+        <p>Maintiens <kbd>Start</kbd> au démarrage pour ouvrir GodMode9 et lance le script de finalisation du guide. Il <strong>sauvegarde ta NAND</strong> (copie <code>gm9/out/</code> sur le PC), installe les applis de base et configure tout.</p></li>
+      <li><h3>Installer les homebrews</h3>
+        <p>Ouvre <strong>Universal-Updater</strong> depuis le menu HOME : c'est la boutique homebrew. Installe Checkpoint (sauvegardes), Anemone3DS (thèmes), TWiLight Menu++ (jeux DS), ftpd…</p></li>
+    </ol>
+  </div></section>
+
+  <section id="apres"><div class="conteneur">
+    <h2>4. Après le hack</h2>
+    <div class="grille">
+      <div class="carte"><h3>Menu Rosalina</h3><p><kbd>L</kbd> + <kbd>Bas</kbd> + <kbd>Select</kbd> en jeu : captures d'écran, triches, réglage de la lumière, connexion à l'ordinateur et économie d'énergie.</p></div>
+      <div class="carte"><h3>Jouer en ligne à nouveau</h3><p>Pretendo Network remplace les serveurs fermés par Nintendo pour plusieurs jeux (Mario Kart 7 et d'autres).</p></div>
+      <div class="carte"><h3>Jeux DS en plein écran</h3><p>TWiLight Menu++ et nds-bootstrap lancent depuis la carte SD les jeux DS dont tu possèdes la cartouche.</p></div>
+      <div class="carte"><h3>Le son des homebrews</h3><p>Lance DSP1 une fois : beaucoup d'applis n'ont pas de son sans lui.</p></div>
+      <div class="carte"><h3>Thèmes et badges</h3><p>Anemone3DS télécharge des centaines de thèmes et de musiques de menu depuis ThemePlaza.</p></div>
+      <div class="carte"><h3>Copier ses cartouches</h3><p>GodMode9 copie tes propres cartouches et leurs sauvegardes, par exemple pour jouer sur PC avec Azahar.</p></div>
+    </div>
+  </div></section>
+
+  <section id="outils"><div class="conteneur">
+    <h2>Tous les outils 3DS</h2>
+    <div class="grille" data-outils="3ds"></div>
+  </div></section>
+</main>
+<script src="data/outils.js"></script>
+<script src="js/commun.js"></script>
+</body>
+</html>

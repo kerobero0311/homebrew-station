@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hacker sa DSi, sa DS ou sa DS Lite : Memory Pit, Unlaunch, TWiLight Menu++ · Console Libre</title>
+<meta name="description" content="DSi : Memory Pit, sauvegarde NAND, Unlaunch, hiyaCFW et TWiLight Menu++. DS et DS Lite : bien choisir et configurer une cartouche linker.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body style="--couleur: var(--dsi)">
+<main>
+  <div class="heros"><div class="conteneur">
+    <span class="surtitre">Nintendo DSi · DSi XL · DS · DS Lite</span>
+    <h1>DSi et DS : homebrews, rétro et TWiLight Menu++</h1>
+    <p class="chapo">La DSi se débloque avec un simple fichier sur la carte SD, sans rien acheter. La DS et la DS Lite n'ont pas de carte SD :
+      il leur faut une cartouche « linker » (flashcart). Dans les deux cas, on finit avec <strong>TWiLight Menu++</strong> (<span data-version="twilightmenu">—</span>).</p>
+    <div class="sommaire"><a href="#dsi">Nintendo DSi</a><a href="#ds">DS et DS Lite</a><a href="#outils">Outils</a></div>
+  </div></div>
+
+  <section id="dsi"><div class="conteneur">
+    <h2>Nintendo DSi et DSi XL</h2>
+    <p class="intro">Guide de référence détaillé : <a href="https://dsi.cfw.guide/" target="_blank" rel="noopener">dsi.cfw.guide</a> (disponible en français).
+      Il faut une carte SD formatée en FAT32 et l'appli <em>Appareil photo Nintendo DSi</em> (installée d'origine).</p>
+    <ol class="etapes">
+      <li><h3>Lancer l'exploit Memory Pit</h3>
+        <p>Copie le fichier Memory Pit correspondant à ta version (<em>Paramètres › page 4</em>) dans <code>private/ds/app/484E494A/</code> sur la SD, avec le fichier <code>boot.nds</code> fourni par le guide.
+          Ouvre l'Appareil photo, puis l'album photo de la carte SD : le homebrew se lance.</p></li>
+      <li><h3>Sauvegarder la NAND</h3>
+        <p>Lance <a href="outils.html#outil-dumptool">dumpTool</a> et crée la sauvegarde complète. Copie ensuite <code>DT…/</code> sur le PC. <strong>Sans cette sauvegarde, ne va pas plus loin.</strong></p></li>
+      <li><h3>Installer Unlaunch</h3>
+        <p>Unlaunch s'installe dans le démarrage de la console : les homebrews et TWiLight Menu++ se lancent dès l'allumage, en maintenant <kbd>A</kbd> + <kbd>B</kbd>.
+          Suis l'étape du guide à la lettre (choix de la version, aucune coupure de courant).</p></li>
+      <li><h3>Installer TWiLight Menu++</h3>
+        <p>Décompresse <code>TWiLightMenu-DSi.7z</code> à la racine de la SD. Tu obtiens un menu (au choix, façon DSi, 3DS ou Wii) qui lance les homebrews, les copies de tes jeux DS et DSiWare, et des émulateurs rétro (GB, GBA, NES, Mega Drive…).</p></li>
+      <li><h3>En option : hiyaCFW</h3>
+        <p>hiyaCFW fait tourner le système de la DSi depuis la carte SD. Plus de place pour les DSiWare, et la NAND d'origine n'est plus sollicitée.</p></li>
+    </ol>
+    <div class="encadre attention"><strong>DSi XL et DSi chinoises ou coréennes</strong>
+      <p>Les étapes sont les mêmes, mais certaines versions demandent un exploit différent (Flipnote Lenny, par exemple). Le guide détecte ton cas : suis-le.</p></div>
+  </div></section>
+
+  <section id="ds" style="--couleur: var(--ds)"><div class="conteneur">
+    <h2>Nintendo DS et DS Lite</h2>
+    <p class="intro">Ces consoles n'ont pas de faille exploitable sans matériel : on passe par une cartouche linker, qui contient une microSD.
+      Rien n'est modifié dans la console, il suffit de retirer la cartouche.</p>
+    <div class="deux-colonnes">
+      <div class="carte"><h3>Bien choisir sa cartouche</h3><ul class="liste-coches">
+        <li>Préfère un modèle connu et bien pris en charge par TWiLight Menu++ : <strong>Acekard 2i</strong>, <strong>DSTT</strong>, <strong>R4 d'origine</strong>.</li>
+        <li>Méfie-toi des clones « R4 » ou « R4i » qui affichent l'année : la qualité est très variable, et certains contiennent un compte à rebours qui les bloque.</li>
+        <li>Une microSD de 2 à 32 Go, formatée en FAT32.</li>
+      </ul></div>
+      <div class="carte"><h3>Le logiciel</h3><ul class="liste-coches">
+        <li>Installe le noyau du fabricant (souvent AKAIO pour Acekard), ou directement <strong>TWiLight Menu++ Flashcard</strong>.</li>
+        <li>nds-bootstrap améliore la compatibilité et ajoute des options (triches, sauvegardes).</li>
+        <li>GodMode9i copie tes cartouches DS et GBA, avec leurs sauvegardes, sur la microSD.</li>
+      </ul></div>
+    </div>
+    <div class="encadre"><strong>Une 3DS ou une DSi fait mieux</strong>
+      <p>Si tu as aussi une 3DS ou une DSi, TWiLight Menu++ y lance les jeux DS depuis la carte SD, sans cartouche. La DS Lite reste parfaite pour les jeux GBA (port cartouche GBA).</p></div>
+  </div></section>
+
+  <section id="outils"><div class="conteneur">
+    <h2>Outils DSi et DS</h2>
+    <div class="grille" data-outils data-ids="memorypit,dumptool,unlaunch,twilightmenu,nds-bootstrap,hiyacfw,godmode9i,universal-updater,ftpd,melonds"></div>
+  </div></section>
+</main>
+<script src="data/outils.js"></script>
+<script src="js/commun.js"></script>
+</body>
+</html>
