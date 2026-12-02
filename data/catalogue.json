@@ -112,7 +112,7 @@
     "description": "Exploit du tableau de messages de la Wii (version 4.3), généré en ligne pour ta console, puis copié sur la carte SD." },
   { "id": "unlaunch", "nom": "Unlaunch", "depot": null, "site": "https://problemkaputt.de/unlaunch.htm", "consoles": ["dsi"], "categorie": "Base du hack",
     "description": "Exploit du démarrage de la DSi : les homebrews et TWiLight Menu++ se lancent dès l'allumage. À installer seulement après une sauvegarde NAND." },
-  { "id": "web-fusee", "nom": "Web Fusée Launcher", "depot": null, "site": "https://fusee.eiphax.tech/", "consoles": ["switch"], "categorie": "Lancement / exploit",
+  { "id": "web-fusee", "nom": "Web Fusée Launcher", "depot": null, "site": "https://fusee.nintendohomebrew.com/", "consoles": ["switch"], "categorie": "Lancement / exploit",
     "description": "Envoie le payload depuis le navigateur Chrome ou Edge, sans rien installer. C'est une alternative à TegraRcmGUI." },
   { "id": "pretendo", "nom": "Pretendo Network", "depot": null, "site": "https://pretendo.network/", "consoles": ["3ds", "wiiu"], "categorie": "Manettes & réseau",
     "description": "Serveurs de remplacement libres qui font revivre le jeu en ligne de la 3DS et de la Wii U après la fermeture des serveurs de Nintendo." },
