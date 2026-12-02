@@ -18,6 +18,13 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="css/style.css">
+<!-- pwa:debut -->
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0f1117">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Homebrew Station">
+<script>if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))addEventListener('load',function(){navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(function(){})});</script>
+<!-- pwa:fin -->
 </head>
 <body style="--couleur: var(--switch)">
 <main>
@@ -79,7 +86,7 @@
           <li>Copie à sa racine le contenu du zip d'<strong>Atmosphère</strong> (<span data-version="atmosphere"></span>) et celui de <strong>Hekate</strong> (<span data-version="hekate"></span>).</li>
           <li>Ajoute un fichier <code>atmosphere/hosts/emummc.txt</code> qui bloque les serveurs de Nintendo (voir <a href="#ban">l'étape 4</a>).</li>
         </ul>
-        <p><a href="https://kerobero0311.github.io/HomeNXPlus/" target="_blank" rel="noopener">L'installateur HomeNX+</a> peut préparer la carte en une fois, si tu le préfères.</p>
+        <p><a href="homenx.html">HomeNX+</a>, notre projet lié, peut préparer la carte en une fois : tu coches tes applis, il les télécharge depuis leurs pages officielles et vérifie tout.</p>
       </div>
     </div>
   </div></section>
@@ -129,7 +136,7 @@
       <div class="carte"><h3>Sauvegardes</h3><p>Avec JKSV ou Checkpoint, tes sauvegardes de jeux sont à l'abri, même si la console tombe en panne.</p></div>
       <div class="carte"><h3>Overlays</h3><p>Avec Tesla Menu, sys-clk et FPSLocker, tu règles les performances et la fluidité en plein jeu.</p></div>
       <div class="carte"><h3>Manettes</h3><p>Avec MissionControl, les manettes PS4, PS5 et Xbox se connectent en Bluetooth. sys-con gère les manettes USB.</p></div>
-      <div class="carte"><h3>Personnalisation</h3><p>Des thèmes avec NXThemes, un nouveau menu HOME avec uLaunch ou HomeNX+.</p></div>
+      <div class="carte"><h3>Personnalisation</h3><p>Des thèmes avec NXThemes, un nouveau menu HOME avec uLaunch ou <a href="homenx.html">HomeNX+</a>.</p></div>
       <div class="carte"><h3>Multijoueur local en ligne</h3><p>ldn_mitm et lan-play permettent de jouer à distance aux jeux prévus pour le multijoueur local.</p></div>
       <div class="carte"><h3>Linux et Android</h3><p>Switchroot installe Ubuntu ou Android en double démarrage depuis Hekate.</p></div>
     </div>
