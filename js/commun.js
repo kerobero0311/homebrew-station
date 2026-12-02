@@ -7,6 +7,7 @@
     ["dsi-ds.html", "DSi / DS"],
     ["wii-wiiu.html", "Wii / Wii U"],
     ["outils.html", "Tous les outils"],
+    ["homenx.html", "HomeNX+"],
     ["securite.html", "Sécurité"],
     ["faq.html", "FAQ"]
   ];
@@ -18,7 +19,7 @@
     <header class="entete"><div class="conteneur">
       <a class="logo" href="index.html"><span class="logo-icone" aria-hidden="true">✦</span>Homebrew Station</a>
       <button class="menu-bouton" aria-expanded="false" aria-controls="nav">Menu</button>
-      <nav class="nav" id="nav" aria-label="Navigation principale">${nav}</nav>
+      <nav class="nav" id="nav" aria-label="Navigation principale">${nav}<button class="installer-appli" type="button" hidden>Installer l'appli</button></nav>
     </div></header>`);
 
   document.body.insertAdjacentHTML("beforeend", `
@@ -33,7 +34,7 @@
         <li><a href="switch.html">Nintendo Switch</a></li><li><a href="3ds.html">Nintendo 3DS / 2DS</a></li>
         <li><a href="dsi-ds.html">DSi, DS et DS Lite</a></li><li><a href="wii-wiiu.html">Wii et Wii U</a></li></ul></div>
       <div><strong>Aide</strong><ul>
-        <li><a href="outils.html">Catalogue des outils</a></li><li><a href="securite.html">Sauvegardes et sécurité</a></li>
+        <li><a href="outils.html">Catalogue des outils</a></li><li><a href="homenx.html">HomeNX+ (projet lié)</a></li><li><a href="securite.html">Sauvegardes et sécurité</a></li>
         <li><a href="faq.html">Questions fréquentes</a></li><li><a href="faq.html#legal">Mentions légales</a></li></ul></div>
     </div></footer>`);
 
@@ -69,6 +70,7 @@ function carteOutil(o) {
   if (o.taille) meta.push(`<span>${tailleLisible(o.taille)}</span>`);
   const badges = [];
   if (o.essentiel) badges.push('<span class="etiquette ok">Essentiel</span>');
+  if (o.homenx) badges.push('<a class="etiquette homenx" href="homenx.html#applis" title="Aussi installable en une fois avec HomeNX+">Dans HomeNX+</a>');
   if (o.archive) badges.push('<span class="etiquette attention" title="Le dépôt n\'est plus mis à jour, mais l\'outil fonctionne toujours">Archivé</span>');
   const actions = [];
   if (o.telechargement) actions.push(`<a class="bouton petit" href="${echapper(o.telechargement)}" rel="noopener" title="${echapper(o.nomFichier)}">Télécharger ${echapper(o.nomFichier ? o.nomFichier.split(".").pop().toUpperCase() : "")}</a>`);
@@ -105,3 +107,25 @@ document.addEventListener("DOMContentLoaded", () => {
     if (window.OUTILS_MAJ) el.textContent = new Date(window.OUTILS_MAJ).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
   });
 });
+
+// Ancre vers un outil (outils.html#outil-xxx) : la liste est construite après le chargement.
+window.addEventListener("load", () => {
+  if (location.hash.length > 1) { const el = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (el) el.scrollIntoView({ block: "center" }); }
+});
+
+// Application installable (PWA) : bouton « Installer l'appli » quand le navigateur le propose.
+let invitationInstall = null;
+window.addEventListener("beforeinstallprompt", (e) => {
+  e.preventDefault();
+  invitationInstall = e;
+  document.querySelectorAll(".installer-appli").forEach(b => { b.hidden = false; });
+});
+document.addEventListener("click", async (e) => {
+  const b = e.target.closest(".installer-appli");
+  if (!b || !invitationInstall) return;
+  invitationInstall.prompt();
+  await invitationInstall.userChoice.catch(() => null);
+  invitationInstall = null;
+  document.querySelectorAll(".installer-appli").forEach(x => { x.hidden = true; });
+});
+window.addEventListener("appinstalled", () => document.querySelectorAll(".installer-appli").forEach(x => { x.hidden = true; }));

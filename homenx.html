@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HomeNX+ : préparer sa Switch homebrew en une fois · Homebrew Station</title>
+<meta name="description" content="HomeNX+, le projet frère de Homebrew Station : installateur « liste de courses », guide de A à Z, bilan de santé de la carte SD, menu HOME en français et boutique de 32 applis officielles.">
+<link rel="canonical" href="https://kerobero0311.github.io/homebrew-station/homenx.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234f8cff'/%3E%3Cpath d='M32 10l5 17 17 5-17 5-5 17-5-17-17-5 17-5z' fill='%23fff'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Homebrew Station">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="HomeNX+ : préparer sa Switch homebrew en une fois · Homebrew Station">
+<meta property="og:description" content="Installateur, guide de A à Z, bilan de santé de la carte SD, menu HOME en français et 32 applis officielles.">
+<meta property="og:url" content="https://kerobero0311.github.io/homebrew-station/homenx.html">
+<meta property="og:image" content="https://kerobero0311.github.io/homebrew-station/communication/visuels/partage-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .ressources .carte h3 { display: flex; align-items: center; gap: .5rem; }
+  .ressources .carte .etiquette { margin-left: auto; }
+  .rayon { margin-top: 1.6rem; }
+  .rayon h3 { margin-bottom: .2rem; }
+  .appli { display: flex; flex-direction: column; gap: .35rem; }
+  .appli .lien-outil { font-size: .85rem; margin-top: auto; }
+  .scripts code { font-weight: 700; }
+</style>
+<!-- pwa:debut -->
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0f1117">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Homebrew Station">
+<script>if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))addEventListener('load',function(){navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(function(){})});</script>
+<!-- pwa:fin -->
+</head>
+<body>
+<main>
+  <div class="heros" style="--couleur: var(--switch)"><div class="conteneur">
+    <span class="surtitre">Projet lié · Nintendo Switch</span>
+    <h1>HomeNX+ : ta Switch homebrew,<br>prête en une seule fois.</h1>
+    <p class="chapo">HomeNX+ est le projet frère de Homebrew Station. Tu coches ce que tu veux, un script télécharge chaque logiciel
+      depuis sa page officielle, le range sur la carte SD et vérifie tout. Guide de A à Z, bilan de santé, menu HOME en français
+      et une boutique de <strong id="nb-applis">32</strong> applis : tout est aussi présenté ici.</p>
+    <div class="boutons">
+      <a class="bouton" href="https://kerobero0311.github.io/HomeNXPlus/installateur.html" rel="noopener">Ouvrir l'installateur</a>
+      <a class="bouton secondaire" href="#applis">Voir les applis</a>
+      <a class="bouton secondaire" href="switch.html">Le guide Switch d'abord</a>
+    </div>
+  </div></div>
+
+  <section><div class="conteneur">
+    <h2>Par où commencer</h2>
+    <p class="intro">HomeNX+ ne remplace pas le hack lui-même : il prend le relais une fois que ta Switch démarre Atmosphère.
+      Si ce n'est pas encore le cas, suis d'abord <a href="switch.html">le guide Switch</a>.</p>
+    <ol class="etapes">
+      <li><strong>Vérifie ta console et sauvegarde-la.</strong> Modèle compatible, carte SD, sauvegarde de la NAND :
+        <a href="https://kerobero0311.github.io/HomeNXPlus/guides/demarrer.html" rel="noopener">guide « Démarrer de zéro »</a>
+        et <a href="securite.html#nand">notre page Sécurité</a>.</li>
+      <li><strong>Fais ta liste de courses.</strong> Dans <a href="https://kerobero0311.github.io/HomeNXPlus/installateur.html" rel="noopener">l'installateur en ligne</a>,
+        coche la base (Atmosphère, Hekate…) et tes applis, puis télécharge <code>selection.json</code>.</li>
+      <li><strong>Récupère les scripts HomeNX+</strong> (<a href="https://github.com/kerobero0311/HomeNXPlus/archive/refs/heads/master.zip" rel="noopener">archive ZIP du projet</a>),
+        dézippe-la sur ton PC, pose <code>selection.json</code> à côté et lance <code>INSTALLER.bat</code> avec la carte SD branchée.</li>
+      <li><strong>Contrôle la carte.</strong> <code>VERIFIER.bat</code> produit un rapport ; dépose-le dans
+        <a href="https://kerobero0311.github.io/HomeNXPlus/tableau_de_bord.html" rel="noopener">le tableau de bord de santé</a> (tout reste dans ton navigateur).</li>
+      <li><strong>Garde tout à jour.</strong> <code>MAJ.bat</code> met à jour ce qui a été installé, depuis les versions officielles.</li>
+    </ol>
+  </div></section>
+
+  <section><div class="conteneur">
+    <h2>Les quatre scripts</h2>
+    <div class="grille scripts">
+      <div class="carte"><h3><code>HomeNX+.bat</code></h3><p>Le menu unique : choisir, installer, vérifier, mettre à jour, ranger les rapports de plantage.</p></div>
+      <div class="carte"><h3><code>INSTALLER.bat</code></h3><p>Installe ta sélection sur la carte (base + applis), sans jamais écraser tes réglages.</p></div>
+      <div class="carte"><h3><code>VERIFIER.bat</code></h3><p>Bilan de santé en lecture seule : Hekate, Atmosphère, emuMMC, espace libre, plantages, heure.</p></div>
+      <div class="carte"><h3><code>MAJ.bat</code></h3><p>Met à jour tout ce qui a été installé, depuis les « releases » officielles des auteurs.</p></div>
+    </div>
+  </div></section>
+
+  <section><div class="conteneur ressources">
+    <h2>Toutes les ressources HomeNX+</h2>
+    <p class="intro">Chaque page s'ouvre sur le site de HomeNX+. Les deux sites sont tenus à jour ensemble.</p>
+    <div class="grille">
+      <a class="carte" style="--couleur: var(--switch)" href="https://kerobero0311.github.io/HomeNXPlus/installateur.html" rel="noopener"><h3>Installateur <span class="etiquette ok">en ligne</span></h3><p>La « liste de courses » : coche la base et tes applis, télécharge <code>selection.json</code>.</p></a>
+      <a class="carte" href="https://kerobero0311.github.io/HomeNXPlus/guides/demarrer.html" rel="noopener"><h3>Démarrer de zéro <span class="etiquette">FR</span></h3><p>Matériel, compatibilité, carte SD, sauvegarde NAND, emuMMC, heure, mises à jour, dépannage.</p></a>
+      <a class="carte" href="https://kerobero0311.github.io/HomeNXPlus/guides/start-en.html" rel="noopener"><h3>Start from scratch <span class="etiquette">EN</span></h3><p>Le même guide en anglais, étape par étape.</p></a>
+      <a class="carte" href="https://kerobero0311.github.io/HomeNXPlus/Guide_Switch_HomeNXPlus.pdf" rel="noopener"><h3>Guide PDF <span class="etiquette">à imprimer</span></h3><p>Le guide complet en un fichier, à garder à côté de la console.</p></a>
+      <a class="carte" href="https://kerobero0311.github.io/HomeNXPlus/tableau_de_bord.html" rel="noopener"><h3>Santé de la carte SD</h3><p>Dépose le rapport de <code>VERIFIER.bat</code> : problèmes, plantages expliqués, conseils.</p></a>
+      <a class="carte" href="https://kerobero0311.github.io/HomeNXPlus/guide.html" rel="noopener"><h3>Mode d'emploi du menu</h3><p>Menu HOME, médias, overlays, tout sans PC, Linux, secours, touches.</p></a>
+      <a class="carte" href="https://kerobero0311.github.io/HomeNXPlus/boutique.html" rel="noopener"><h3>Boutique d'applis</h3><p>Chaque appli présentée : à quoi elle sert, comment la lancer, son auteur et ses liens officiels.</p></a>
+      <a class="carte" href="https://github.com/kerobero0311/HomeNXPlus/blob/master/docs/SAUVEGARDE_NAND.md" rel="noopener"><h3>Sauvegarde NAND</h3><p>La procédure de sauvegarde de la mémoire interne, pas à pas.</p></a>
+      <a class="carte" href="https://kerobero0311.github.io/HomeNXPlus/trailer.html" rel="noopener"><h3>Trailer animé <span class="etiquette">1 min</span></h3><p>Le tour du menu HomeNX+ en 10 scènes.</p></a>
+      <a class="carte" href="https://kerobero0311.github.io/HomeNXPlus/credits.html" rel="noopener"><h3>Crédits et licences</h3><p>Les auteurs de chaque outil, leurs dépôts GitHub d'origine et leurs licences.</p></a>
+      <a class="carte" href="https://github.com/kerobero0311/HomeNXPlus/releases" rel="noopener"><h3>Versions de test <span class="etiquette attention">test</span></h3><p>Le menu HomeNX+ en <code>.nro</code> et CardsNX : à essayer depuis le menu homebrew, sans rien remplacer.</p></a>
+      <a class="carte" href="https://github.com/kerobero0311/HomeNXPlus" rel="noopener"><h3>Code source <span class="etiquette">GPL-3.0</span></h3><p>Le projet complet sur GitHub, d'après HomeNX (ad3333m) et SwitchU (PoloNX).</p></a>
+    </div>
+  </div></section>
+
+  <section id="applis"><div class="conteneur">
+    <h2>Les applis de la boutique HomeNX+, ici aussi</h2>
+    <p class="intro">Toutes les applis proposées par HomeNX+ sont aussi dans <a href="outils.html">notre catalogue</a>, avec leur dernière version
+      et le lien de téléchargement officiel (boutique du <span id="version-boutique">—</span>).</p>
+    <div id="rayons"></div>
+  </div></section>
+
+  <section><div class="conteneur">
+    <div class="encadre"><strong>Ce que HomeNX+ ne fait pas</strong>
+      <p>Aucune clé, aucun firmware, aucun jeu ni patch de signature n'est fourni, et aucune fonction ne touche à l'eShop ou aux serveurs de Nintendo.
+        Chaque appli appartient à ses auteurs. HomeNX+ est un logiciel libre (GPL-3.0).</p></div>
+  </div></section>
+</main>
+<script src="data/outils.js"></script>
+<script src="data/homenx.js"></script>
+<script src="js/commun.js"></script>
+<script>
+(function () {
+  const H = window.HOMENX, outils = window.OUTILS || [];
+  if (!H) return;
+  document.getElementById("version-boutique").textContent = dateLisible(H.version);
+  let total = 0;
+  const html = H.rayons.map(r => {
+    const cartes = r.applis.map(a => {
+      total++;
+      const o = outils.find(x => x.homenx === a.id) || outils.find(x => (x.depot || "").toLowerCase() === (a.depot || "").toLowerCase());
+      const version = o && o.version ? `<span class="etiquette ok">${echapper(o.version)}</span>` : (a.depot === "local" ? '<span class="etiquette">fourni par HomeNX+</span>' : "");
+      const lien = o ? `<a class="lien-outil" href="outils.html#outil-${echapper(o.id)}">Fiche et téléchargement →</a>`
+                     : `<a class="lien-outil" href="https://kerobero0311.github.io/HomeNXPlus/boutique.html" rel="noopener">Voir dans HomeNX+ →</a>`;
+      return `<div class="carte appli"><h3 style="margin:0">${echapper(a.nom)} ${version}</h3><p>${echapper(a.texte)}</p>
+        ${a.lancement ? `<p style="font-size:.85rem"><strong>Lancement :</strong> ${echapper(a.lancement)}</p>` : ""}${lien}</div>`;
+    }).join("");
+    return `<div class="rayon"><h3>${echapper(r.nom)}</h3><p class="intro">${echapper(r.texte)}</p><div class="grille">${cartes}</div></div>`;
+  }).join("");
+  document.getElementById("rayons").innerHTML = html;
+  document.getElementById("nb-applis").textContent = total;
+})();
+</script>
+</body>
+</html>

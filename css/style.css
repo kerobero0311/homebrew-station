@@ -146,3 +146,8 @@ details p { color: var(--doux); margin: .4rem 0; }
 .liste-coches li { padding-left: 1.6rem; position: relative; margin: .35rem 0; }
 .liste-coches li::before { content: "✓"; position: absolute; left: 0; color: var(--ok); font-weight: 800; }
 .liste-croix li::before { content: "✕"; color: var(--danger); }
+
+/* Bouton d'installation de l'appli (PWA) et badge HomeNX+ */
+.installer-appli { background: var(--accent); color: #fff; border: 0; border-radius: 8px; padding: .4rem .8rem; font: inherit; font-weight: 700; font-size: .9rem; cursor: pointer; margin-left: .3rem; }
+.installer-appli[hidden] { display: none; }
+.etiquette.homenx { color: var(--switch); border-color: color-mix(in srgb, var(--switch) 45%, transparent); text-decoration: none; }
