@@ -16,7 +16,7 @@
 
   document.body.insertAdjacentHTML("afterbegin", `
     <header class="entete"><div class="conteneur">
-      <a class="logo" href="index.html"><span class="logo-icone" aria-hidden="true">✦</span>Console Libre</a>
+      <a class="logo" href="index.html"><span class="logo-icone" aria-hidden="true">✦</span>Homebrew Station</a>
       <button class="menu-bouton" aria-expanded="false" aria-controls="nav">Menu</button>
       <nav class="nav" id="nav" aria-label="Navigation principale">${nav}</nav>
     </div></header>`);
@@ -24,7 +24,7 @@
   document.body.insertAdjacentHTML("beforeend", `
     <footer class="pied"><div class="conteneur">
       <div>
-        <strong>Console Libre</strong>
+        <strong>Homebrew Station</strong>
         <p>Guide en français pour installer des homebrews sur les consoles Nintendo que tu possèdes.
         Les outils sont téléchargés directement depuis les pages officielles de leurs auteurs.</p>
         <p><strong>Ni jeux, ni ROM, ni clés, ni BIOS ici.</strong> Le piratage est illégal et n'est pas couvert par ce site.</p>
