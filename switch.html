@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hacker sa Nintendo Switch : RCM, Hekate, Atmosphère (guide en français) · Console Libre</title>
+<meta name="description" content="Savoir si sa Switch est patchée, préparer la carte SD, lancer Hekate en RCM, créer une emuMMC et installer Atmosphère, puis les meilleurs homebrews.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body style="--couleur: var(--switch)">
+<main>
+  <div class="heros"><div class="conteneur">
+    <span class="surtitre">Nintendo Switch</span>
+    <h1>Hacker sa Switch avec Atmosphère</h1>
+    <p class="chapo">Le résultat : une Switch qui démarre au choix sur le système d'origine ou sur Atmosphère (version <strong data-version="atmosphere">—</strong>),
+      avec une copie séparée du système (emuMMC) pour les homebrews, ta NAND sauvegardée, et l'accès aux homebrews, aux thèmes, aux sauvegardes, aux overlays et à Linux.</p>
+    <div class="sommaire">
+      <a href="#modele">1. Mon modèle</a><a href="#preparer">2. Préparer</a><a href="#etapes">3. Les étapes</a>
+      <a href="#ban">4. Éviter le ban</a><a href="#apres">5. Après le hack</a><a href="#outils">Outils Switch</a>
+    </div>
+  </div></div>
+
+  <section id="modele"><div class="conteneur">
+    <h2>1. Ma Switch est-elle compatible ?</h2>
+    <p class="intro">Tout dépend du modèle. Sur les premières Switch, une faille du processeur (« fusée gelée ») ne peut pas être corrigée par une mise à jour.
+      Elle permet un hack <strong>sans ouvrir la console</strong>, quelle que soit la version du système.</p>
+    <div class="tableau-defile"><table>
+      <thead><tr><th>Modèle</th><th>Comment le reconnaître</th><th>Méthode</th></tr></thead>
+      <tbody>
+        <tr><td>Switch d'origine (2017–2018)</td><td>Numéro de série qui commence par <code>XAW</code>, <code>XAJ</code> ou <code>XAK</code>, boîte grise</td><td><span class="etiquette ok">RCM possible</span> selon le numéro de série : vérifie ci-dessous</td></tr>
+        <tr><td>Switch « V2 » (2019+, meilleure batterie)</td><td>Numéro <code>XKW</code>, <code>XKJ</code>…, boîte rouge</td><td><span class="etiquette danger">Patchée</span> puce (modchip) à souder</td></tr>
+        <tr><td>Switch Lite</td><td>Numéro <code>XJW</code>, <code>XJJ</code>…</td><td><span class="etiquette danger">Patchée</span> puce (modchip) à souder</td></tr>
+        <tr><td>Switch OLED</td><td>Numéro <code>XTW</code>, <code>XTJ</code>…</td><td><span class="etiquette danger">Patchée</span> puce (modchip) à souder</td></tr>
+        <tr><td>Switch 2</td><td>—</td><td><span class="etiquette danger">Aucun hack public</span> à ce jour</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>Vérifier mon numéro de série</h3>
+    <p>Le numéro est sous la console, à côté du port USB-C, ou dans <em>Paramètres › Console › Numéro de série</em>.</p>
+    <div class="carte verif">
+      <label for="serie"><strong>Numéro de série</strong> (14 caractères, par exemple XAW10012345678)</label>
+      <input id="serie" maxlength="14" autocomplete="off" spellcheck="false" placeholder="XAW1…">
+      <div class="verif-resultat" id="resultat" aria-live="polite"></div>
+    </div>
+    <div class="encadre attention"><strong>Ce n'est qu'une indication</strong>
+      <p>Les plages de numéros sont celles relevées par la communauté. Dans la zone « peut-être patchée », seul un essai avec un <em>jig</em> RCM donne la réponse (voir l'étape 3). L'essai est sans risque.</p></div>
+    <div class="encadre"><strong>Ma console est patchée : que faire ?</strong>
+      <p>Il faut installer une puce (Picofly, HWFLY…) soudée sur la carte mère. C'est un travail de micro-soudure délicat : confie-le à un réparateur qui a l'habitude. Une fois la puce installée, la suite (Hekate, emuMMC, Atmosphère) est la même que ci-dessous, sans le passage par le RCM.</p></div>
+  </div></section>
+
+  <section id="preparer"><div class="conteneur">
+    <h2>2. Ce qu'il faut préparer</h2>
+    <div class="deux-colonnes">
+      <div class="carte">
+        <h3>Matériel</h3>
+        <ul class="liste-coches">
+          <li>Une carte <strong>microSD de 64 Go ou plus</strong>, de marque (SanDisk, Samsung). Évite les fausses cartes.</li>
+          <li>Un <strong>jig RCM</strong> (petit embout pour le rail du Joy-Con droit, quelques euros) ou un trombone plié.</li>
+          <li>Un <strong>câble USB-C vers USB-A ou USB-C</strong> qui transfère les données, et un PC sous Windows, macOS, Linux, ou un téléphone Android.</li>
+          <li>Une batterie chargée à plus de 50 %.</li>
+        </ul>
+      </div>
+      <div class="carte">
+        <h3>Carte SD</h3>
+        <ul class="liste-coches">
+          <li>Formate-la en <strong>FAT32</strong> sur le PC (l'exFAT de Nintendo peut corrompre les données quand un homebrew plante). Pour les cartes de plus de 32 Go sous Windows, utilise un outil comme guiformat.</li>
+          <li>Copie à sa racine le contenu du zip d'<strong>Atmosphère</strong> (<span data-version="atmosphere"></span>) et celui de <strong>Hekate</strong> (<span data-version="hekate"></span>).</li>
+          <li>Ajoute un fichier <code>atmosphere/hosts/emummc.txt</code> qui bloque les serveurs de Nintendo (voir <a href="#ban">l'étape 4</a>).</li>
+        </ul>
+        <p><a href="https://kerobero0311.github.io/HomeNXPlus/" target="_blank" rel="noopener">L'installateur HomeNX+</a> peut préparer la carte en une fois, si tu le préfères.</p>
+      </div>
+    </div>
+  </div></section>
+
+  <section id="etapes"><div class="conteneur">
+    <h2>3. Les étapes</h2>
+    <p class="intro">Voici la marche à suivre dans l'ordre, pour une Switch non patchée. Le détail, avec une capture d'écran à chaque étape, est sur le guide de référence
+      <a href="https://switch.hacks.guide/" target="_blank" rel="noopener">switch.hacks.guide</a> (en anglais).</p>
+    <ol class="etapes">
+      <li><h3>Passer en mode RCM</h3>
+        <p>Éteins complètement la console (bouton Power maintenu 3 s, puis « Éteindre »). Glisse le jig dans le rail droit, puis maintiens <kbd>Volume +</kbd> et appuie sur <kbd>Power</kbd>. L'écran reste noir : c'est normal, la console attend un payload.</p></li>
+      <li><h3>Envoyer le payload Hekate</h3>
+        <p>Branche la Switch au PC. Sous Windows, ouvre <a href="outils.html#outil-tegrarcmgui">TegraRcmGUI</a> (installe le pilote depuis l'onglet <em>Settings</em> la première fois), choisis <code>hekate_ctcaer_x.x.x.bin</code> et clique sur <em>Inject payload</em>.
+          Tu peux aussi passer par <a href="https://fusee.eiphax.tech/" target="_blank" rel="noopener">Web Fusée Launcher</a> dans Chrome ou Edge, ou par Rekado sur un téléphone Android. Hekate s'affiche.</p></li>
+      <li><h3>Sauvegarder la NAND (indispensable)</h3>
+        <p>Dans Hekate : <em>Tools › Backup eMMC › eMMC BOOT0 &amp; BOOT1</em>, puis <em>eMMC RAW GPP</em>. Compte environ 30 Go et une vingtaine de minutes. Copie ensuite le dossier <code>backup</code> de la SD sur ton PC, et garde-le précieusement.</p></li>
+      <li><h3>Créer l'emuMMC</h3>
+        <p>Dans Hekate : <em>emuMMC › Create emuMMC › SD Partition</em>. Une copie du système est créée sur la SD. Atmosphère s'y lance, et ton système d'origine reste intact et propre pour jouer en ligne.</p></li>
+      <li><h3>Démarrer Atmosphère</h3>
+        <p><em>Launch › Atmosphère emuMMC</em> (configuration fournie dans <code>bootloader/hekate_ipl.ini</code>). Pour vérifier : <em>Paramètres › Console</em> affiche une version suivie de <code>|AMS</code> et d'un <code>E</code>.</p></li>
+      <li><h3>Installer les homebrews</h3>
+        <p>Ouvre le menu homebrew (lance un jeu en maintenant <kbd>R</kbd>, ou ouvre l'Album), puis <a href="outils.html#outil-sphaira">Sphaira</a> ou le <a href="outils.html#outil-hb-appstore">Homebrew App Store</a>. Commence par <strong>JKSV</strong> pour sauvegarder tes parties.</p></li>
+    </ol>
+    <div class="encadre ok"><strong>Rallumer sans PC</strong>
+      <p>Une Switch non patchée doit repasser en RCM après chaque arrêt complet. Pour l'éviter, mets la console en veille plutôt que de l'éteindre. Un « dongle » RCM USB, qui envoie le payload tout seul, est aussi pratique.</p></div>
+  </div></section>
+
+  <section id="ban"><div class="conteneur">
+    <h2>4. Éviter le bannissement</h2>
+    <div class="deux-colonnes">
+      <div class="carte"><h3>À faire</h3><ul class="liste-coches">
+        <li>Utiliser Atmosphère uniquement dans l'<strong>emuMMC</strong>, en mode avion ou avec les serveurs Nintendo bloqués (DNS MITM d'Atmosphère, fichier <code>emummc.txt</code> du projet 90DNS).</li>
+        <li>Jouer en ligne seulement sur le <strong>système d'origine</strong> (sysMMC), sans aucune modification.</li>
+        <li>Mettre à jour Atmosphère <em>avant</em> de mettre à jour le système.</li>
+      </ul></div>
+      <div class="carte"><h3>À ne pas faire</h3><ul class="liste-coches liste-croix">
+        <li>Installer des jeux piratés, des NSP ou XCI, ou des « boutiques » de jeux.</li>
+        <li>Utiliser des triches en ligne.</li>
+        <li>Partager ta NAND, tes clés (<code>prod.keys</code>) ou ton fichier PRODINFO.</li>
+      </ul></div>
+    </div>
+  </div></section>
+
+  <section id="apres"><div class="conteneur">
+    <h2>5. Après le hack : ce que tu peux faire</h2>
+    <div class="grille">
+      <div class="carte"><h3>Sauvegardes</h3><p>Avec JKSV ou Checkpoint, tes sauvegardes de jeux sont à l'abri, même si la console tombe en panne.</p></div>
+      <div class="carte"><h3>Overlays</h3><p>Avec Tesla Menu, sys-clk et FPSLocker, tu règles les performances et la fluidité en plein jeu.</p></div>
+      <div class="carte"><h3>Manettes</h3><p>Avec MissionControl, les manettes PS4, PS5 et Xbox se connectent en Bluetooth. sys-con gère les manettes USB.</p></div>
+      <div class="carte"><h3>Personnalisation</h3><p>Des thèmes avec NXThemes, un nouveau menu HOME avec uLaunch ou HomeNX+.</p></div>
+      <div class="carte"><h3>Multijoueur local en ligne</h3><p>ldn_mitm et lan-play permettent de jouer à distance aux jeux prévus pour le multijoueur local.</p></div>
+      <div class="carte"><h3>Linux et Android</h3><p>Switchroot installe Ubuntu ou Android en double démarrage depuis Hekate.</p></div>
+    </div>
+  </div></section>
+
+  <section id="outils"><div class="conteneur">
+    <h2>Tous les outils Switch</h2>
+    <p class="intro">Ces liens mènent aux fichiers officiels de chaque auteur, et les versions sont mises à jour automatiquement.</p>
+    <div class="grille" data-outils="switch"></div>
+  </div></section>
+</main>
+<script src="data/outils.js"></script>
+<script src="js/commun.js"></script>
+<script>
+// Plages de numéros de série relevées par la communauté (ismyswitchpatched / switch.hacks.guide).
+// [préfixe, fin de la zone non patchée, fin de la zone « peut-être »] sur les 10 chiffres qui suivent le préfixe.
+const PLAGES = {
+  XAW1: [74000000, 120000000], XAW4: [11000000, 12000000], XAW7: [17800000, 30000000],
+  XAJ1: [20000000, 30000000], XAJ4: [46000000, 83000000], XAJ7: [40000000, 50000000]
+};
+const PATCHEES = { XKW: "Switch V2", XKJ: "Switch V2", XKK: "Switch V2", XJW: "Switch Lite", XJJ: "Switch Lite", XJK: "Switch Lite", XTW: "Switch OLED", XTJ: "Switch OLED", XTK: "Switch OLED" };
+const champ = document.getElementById("serie"), res = document.getElementById("resultat");
+function verifier() {
+  const s = champ.value.toUpperCase().replace(/[^A-Z0-9]/g, "");
+  if (s.length < 3) { res.innerHTML = ""; return; }
+  const p3 = s.slice(0, 3), p4 = s.slice(0, 4);
+  if (PATCHEES[p3]) { res.innerHTML = `<div class="encadre danger"><strong>${PATCHEES[p3]} : patchée</strong><p>Le hack demande une puce (modchip) soudée.</p></div>`; return; }
+  if (p3 === "XAK") { res.innerHTML = `<div class="encadre attention"><strong>Switch d'origine coréenne</strong><p>Pas assez de données : fais l'essai avec un jig RCM.</p></div>`; return; }
+  if (!["XAW", "XAJ"].includes(p3)) { res.innerHTML = `<div class="encadre"><strong>Numéro non reconnu</strong><p>Vérifie les trois premières lettres (XAW, XAJ, XKW, XJW, XTW…).</p></div>`; return; }
+  if (!PLAGES[p4]) { res.innerHTML = `<div class="encadre attention"><strong>Usine ${p4} inconnue</strong><p>Fais l'essai avec un jig RCM.</p></div>`; return; }
+  if (s.length < 14) { res.innerHTML = `<p class="intro">Tape les 14 caractères (${s.length}/14)…</p>`; return; }
+  const n = parseInt(s.slice(4, 14), 10); // les 10 chiffres après XAW1, XAJ4… (ex. XAW1 0074000000 → 74000000)
+  const [ok, peutEtre] = PLAGES[p4];
+  if (n < ok) res.innerHTML = `<div class="encadre ok"><strong>Non patchée : le hack par RCM fonctionne</strong><p>Passe à l'étape 2. Tu n'as besoin que d'un jig et d'un câble USB.</p></div>`;
+  else if (n < peutEtre) res.innerHTML = `<div class="encadre attention"><strong>Peut-être patchée</strong><p>Ta console est dans la zone incertaine. Essaie le mode RCM : si Hekate s'affiche après l'envoi du payload, elle n'est pas patchée.</p></div>`;
+  else res.innerHTML = `<div class="encadre danger"><strong>Patchée</strong><p>Le RCM a été corrigé sur ta console. Le hack demande une puce (modchip).</p></div>`;
+}
+champ.addEventListener("input", verifier);
+</script>
+</body>
+</html>
